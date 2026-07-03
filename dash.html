@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍽️ Canteen Dashboard · Kaggle</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="daash.css" />
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- HEADER -->
+    <header class="header">
+      <h1><i class="fas fa-utensils"></i> Canteen Dash</h1>
+      <div class="badge-kaggle">
+        <i class="fab fa-kaggle"></i> college canteen
+        <i class="fas fa-database" style="margin-left: 8px; opacity: 0.7;"></i>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- CHARTS ROW -->
+    <section class="chart-row">
+      <div class="chart-box">
+        <h3><i class="fas fa-chart-line"></i> daily sales (last 7 days)</h3>
+        <div class="chart-container">
+          <canvas id="dailySalesChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-box">
+        <h3><i class="fas fa-chart-pie"></i> top categories</h3>
+        <div class="chart-container pie-container">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM: TABLE + HIGHLIGHTS -->
+    <section class="bottom-row">
+      <div class="table-wrapper">
+        <h3><i class="fas fa-fire"></i> most ordered items</h3>
+        <table>
+          <thead><tr><th>Item</th><th>orders</th><th>revenue</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-wrapper highlights">
+        <h3><i class="fas fa-clock"></i> daily highlights</h3>
+        <div class="highlight-list">
+          <div><span><i class="fas fa-coffee"></i> best seller</span><span class="value">Veg Burger</span></div>
+          <div><span><i class="fas fa-users"></i> peak hour</span><span class="value">1:30 PM</span></div>
+          <div><span><i class="fas fa-receipt"></i> avg. ticket</span><span class="value">$8.40</span></div>
+          <div><span><i class="fas fa-calendar-day"></i> today's orders</span><span class="value">143</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      <i class="fas fa-kaggle"></i> colloge Canteen Dashboard
+    </footer>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="dash.js"></script>
+</body>
+</html>
